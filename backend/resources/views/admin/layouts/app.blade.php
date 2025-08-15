@@ -16,8 +16,13 @@
         <title>Medium Clone - @yield('title')</title>
     </head>
     <body class="bg-light">
+        @if (auth()->guard('admin')->check())
         @include("admin.layouts.header")
-        @yield('content')
+        @endif
+        <div class="container">
+            @include("admin.layouts.alerts")
+            @yield('content')
+        </div>
         <!-- Jquery JS -->
         <script
             src="https://code.jquery.com/jquery-3.6.0.min.js"

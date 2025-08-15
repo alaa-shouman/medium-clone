@@ -29,7 +29,7 @@ class AdminController extends Controller
             if(auth()->guard('admin')->attempt([
                 'email' => $request->email,
                 'password' => $request->password,
-                'remember_me'=>$request->remember_me
+                // 'remember_me'=>$request->remember_me
             ])){
                 return redirect()->route('admin.index');
             }else{
