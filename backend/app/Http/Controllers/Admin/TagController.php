@@ -7,6 +7,7 @@ use App\Http\Requests\StoreTagRequest;
 use App\Http\Requests\UpdateTagRequest;
 use App\Models\Tag;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class TagController extends Controller
 {
@@ -32,9 +33,15 @@ class TagController extends Controller
      */
     public function store(StoreTagRequest $request)
     {
-        if($request->validated()) {
-            Tag::create($request->validated());
-            return redirect()->route('admin.tags.index')->with('success', 'Tag created successfully.');
+      if ($request->validated()) {
+            Tag::create([
+                'name' => $request->name,
+                'slug' => Str::slug($request->name),
+            ]);
+
+            return redirect()->route('admin.tags.index')->with([
+                'success' => 'Tag added successfully'
+            ]);
         }
     }
 
